@@ -1,0 +1,153 @@
+# SQL Query Templates for SQL Resource Analyzer
+# Note: Keep the keys matching the respective collectors.
+
+[cpu]
+cpu_history_query = """
+WITH RingBufferCPU AS (
+    SELECT 
+        CAST(record AS xml) AS TargetRecord
+    FROM sys.dm_os_ring_buffers
+    WHERE ring_buffer_type = N'RING_BUFFER_SCHEDULER_MONITOR'
+      AND record LIKE '%<SystemHealth>%'
+),
+ParsedCPU AS (
+    SELECT
+        TargetRecord.value('(./Record/@id)[1]', 'int') AS RecordID,
+        TargetRecord.value('(./Record/SchedulerMonitorEvent/SystemHealth/SystemIdle)[1]', 'int') AS SystemIdle,
+        TargetRecord.value('(./Record/SchedulerMonitorEvent/SystemHealth/ProcessUtilization)[1]', 'int') AS SQLProcessUtilization
+    FROM RingBufferCPU
+)
+SELECT TOP 60
+    SQLProcessUtilization AS sql_cpu_pct,
+    SystemIdle AS system_idle_pct,
+    (100 - SystemIdle - SQLProcessUtilization) AS other_cpu_pct
+FROM ParsedCPU
+ORDER BY RecordID DESC;
+"""
+
+[ram]
+sys_memory_query = """
+SELECT 
+    total_physical_memory_kb / 1024 AS total_physical_memory_mb,
+    available_physical_memory_kb / 1024 AS available_physical_memory_mb,
+    (total_physical_memory_kb - available_physical_memory_kb) / 1024 AS used_physical_memory_mb,
+    CAST((100.0 * available_physical_memory_kb / total_physical_memory_kb) AS DECIMAL(5,2)) AS free_physical_memory_pct
+FROM sys.dm_os_sys_memory;
+"""
+
+process_memory_query = """
+SELECT 
+    physical_memory_in_use_kb / 1024 AS sql_physical_memory_in_use_mb,
+    large_page_allocations_kb / 1024 AS sql_large_pages_mb,
+    locked_page_allocations_kb / 1024 AS sql_locked_pages_mb,
+    virtual_address_space_committed_kb / 1024 AS sql_virtual_address_space_committed_mb,
+    memory_utilization_percentage AS sql_memory_utilization_pct
+FROM sys.dm_os_process_memory;
+"""
+
+performance_counters_query = """
+SELECT 
+    counter_name,
+    cntr_value
+FROM sys.dm_os_performance_counters
+WHERE (object_name LIKE '%Buffer Manager%' AND counter_name IN ('Page life expectancy', 'Buffer cache hit ratio', 'Buffer cache hit ratio base'))
+   OR (object_name LIKE '%Memory Manager%' AND counter_name IN ('Target Server Memory (KB)', 'Total Server Memory (KB)'));
+"""
+
+[storage]
+volume_stats_query = """
+SELECT DISTINCT
+    vs.volume_mount_point AS volume_mount_point,
+    vs.logical_volume_name AS volume_name,
+    vs.total_bytes / 1024 / 1024 AS total_volume_mb,
+    vs.available_bytes / 1024 / 1024 AS free_volume_mb,
+    CAST(100.0 * vs.available_bytes / vs.total_bytes AS DECIMAL(5,2)) AS free_volume_pct
+FROM sys.master_files AS f
+CROSS APPLY sys.dm_os_volume_stats(f.database_id, f.file_id) AS vs;
+"""
+
+database_files_query = """
+SELECT 
+    DB_NAME(database_id) AS database_name,
+    name AS file_logical_name,
+    type_desc AS file_type,
+    physical_name AS physical_path,
+    size * 8 / 1024 AS size_mb,
+    CASE 
+        WHEN max_size = -1 THEN -1 
+        WHEN max_size = 268435456 THEN -1 -- Unlimited for log file
+        ELSE CAST(max_size AS bigint) * 8 / 1024 
+    END AS max_size_mb
+FROM sys.master_files;
+"""
+
+[sql_instance]
+session_stats_query = """
+SELECT 
+    ISNULL(db_name(s.database_id), 'system') AS database_name,
+    s.status,
+    count(*) AS session_count,
+    sum(cast(s.cpu_time as bigint)) AS total_cpu_ms,
+    sum(cast(s.logical_reads as bigint)) AS total_logical_reads
+FROM sys.dm_exec_sessions s
+WHERE s.is_user_process = 1
+GROUP BY s.database_id, s.status;
+"""
+
+connection_count_query = """
+SELECT COUNT(*) AS active_connections
+FROM sys.dm_exec_connections;
+"""
+
+performance_counters_query = """
+SELECT 
+    counter_name,
+    cntr_value
+FROM sys.dm_os_performance_counters
+WHERE object_name LIKE '%SQL Statistics%' 
+  AND counter_name IN ('Batch Requests/sec', 'SQL Compilations/sec', 'SQL Re-Compilations/sec');
+"""
+
+[unused_objects]
+user_databases_query = """
+SELECT name 
+FROM sys.databases 
+WHERE database_id > 4 
+  AND state_desc = 'ONLINE'
+  AND is_read_only = 0;
+"""
+
+# These two queries must be executed within the context of each individual database
+database_unused_indexes_query = """
+SELECT 
+    DB_NAME() AS database_name,
+    t.name AS table_name,
+    i.name AS index_name,
+    i.type_desc AS index_type,
+    s.user_updates AS writes,
+    (s.user_seeks + s.user_scans + s.user_lookups) AS reads,
+    ps.used_page_count * 8 / 1024 AS size_mb
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON i.object_id = s.object_id AND i.index_id = s.index_id
+INNER JOIN sys.tables t ON t.object_id = s.object_id
+INNER JOIN sys.dm_db_partition_stats ps ON ps.object_id = s.object_id AND ps.index_id = s.index_id
+WHERE s.database_id = DB_ID()
+  AND (s.user_seeks + s.user_scans + s.user_lookups) = 0
+  AND s.user_updates > 0
+ORDER BY s.user_updates DESC;
+"""
+
+database_unused_tables_query = """
+SELECT 
+    DB_NAME() AS database_name,
+    t.name AS table_name,
+    SUM(p.rows) AS row_count,
+    SUM(ps.used_page_count) * 8 / 1024 AS size_mb
+FROM sys.tables t
+INNER JOIN sys.partitions p ON t.object_id = p.object_id AND p.index_id <= 1
+INNER JOIN sys.dm_db_partition_stats ps ON t.object_id = ps.object_id AND ps.index_id <= 1
+LEFT JOIN sys.dm_db_index_usage_stats s ON s.object_id = t.object_id AND s.database_id = DB_ID()
+WHERE s.object_id IS NULL OR (s.user_seeks + s.user_scans + s.user_lookups) = 0
+GROUP BY t.name
+ORDER BY size_mb DESC;
+"""

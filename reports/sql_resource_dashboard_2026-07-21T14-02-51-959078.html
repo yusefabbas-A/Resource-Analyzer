@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Resource Analyzer Dashboard</title>
+    <!-- Google Fonts Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-card: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #9ca3af;
+            --accent-primary: #3b82f6;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --border-color: #374151;
+            --font-family: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100/vh;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--accent-primary);
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .scan-meta {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 73px);
+            overflow: hidden;
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            width: 250px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.85rem 1rem;
+            text-align: left;
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background-color: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Main Content Container */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: var(--bg-primary);
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Overview Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: #4b5563;
+        }
+
+        .metric-info h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-val {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .metric-icon {
+            font-size: 2.25rem;
+            opacity: 0.8;
+        }
+
+        .text-blue { color: var(--accent-primary); }
+        .text-green { color: var(--accent-success); }
+        .text-yellow { color: var(--accent-warning); }
+        .text-red { color: var(--accent-danger); }
+
+        /* Server Status Cards Grid */
+        .servers-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .server-status-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .server-status-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+        }
+
+        .status-badge-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .bg-healthy { background-color: var(--accent-success); }
+        .bg-warning { background-color: var(--accent-warning); }
+        .bg-critical { background-color: var(--accent-danger); }
+
+        .server-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .server-card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .status-pill {
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pill.healthy { background-color: rgba(16, 185, 129, 0.15); color: var(--accent-success); }
+        .status-pill.warning { background-color: rgba(245, 158, 11, 0.15); color: var(--accent-warning); }
+        .status-pill.critical { background-color: rgba(239, 68, 68, 0.15); color: var(--accent-danger); }
+
+        .server-card-details {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .detail-row span:last-child {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .score-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid;
+        }
+
+        .score-circle.healthy { border-color: var(--accent-success); color: var(--accent-success); }
+        .score-circle.warning { border-color: var(--accent-warning); color: var(--accent-warning); }
+        .score-circle.critical { border-color: var(--accent-danger); color: var(--accent-danger); }
+
+        /* Tables & Lists */
+        .table-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .table-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-header h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgba(0, 0, 0, 0.15);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Recommendations View */
+        .recs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .rec-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-primary);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .rec-item.warning { border-left-color: var(--accent-warning); }
+        .rec-item.critical { border-left-color: var(--accent-danger); }
+        .rec-item.healthy { border-left-color: var(--accent-success); }
+
+        .rec-item-icon {
+            font-size: 1.25rem;
+            margin-top: 0.15rem;
+        }
+
+        .rec-item-content h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .rec-item-content p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Server Detailed View Layout */
+        .server-selector-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .server-select-dropdown {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .server-detail-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chart-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* CSS utilities */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .gap-1 { gap: 0.5rem; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        
+        .badge-issue {
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-issue.high { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+        .badge-issue.warning { background-color: rgba(245, 158, 11, 0.2); color: #fde047; }
+        .badge-issue.low { background-color: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title-container">
+            <i class="fa-solid fa-server logo-icon"></i>
+            <div>
+                <h1>SQL Resource Analyzer</h1>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Infrastructure Optimization Insights</p>
+            </div>
+        </div>
+        <div class="scan-meta">
+            <div>Generated: <strong id="scan-time">-</strong></div>
+            <div>Scan Duration: <strong id="scan-duration">-</strong></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <button class="nav-btn active" onclick="switchView('overview')">
+                <i class="fa-solid fa-chart-pie"></i> Overview
+            </button>
+            <button class="nav-btn" onclick="switchView('details')">
+                <i class="fa-solid fa-server"></i> Server Details
+            </button>
+            <button class="nav-btn" onclick="switchView('recommendations')">
+                <i class="fa-solid fa-list-check"></i> Recommendations
+            </button>
+            <button class="nav-btn" onclick="switchView('unused-objects')">
+                <i class="fa-solid fa-trash-can"></i> Unused Objects
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- OVERVIEW SECTION -->
+            <section id="overview-section" class="view-section active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h3>Scanned Servers</h3>
+                            <div class="metric-val" id="total-servers-val">0</div>
+                        </div>
+                        <i class="fa-solid fa-network-wired metric-icon text-blue"></i>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h3>Healthy Servers</h3>
+                            <div class="metric-val" id="healthy-servers-val">0</div>
+                        </div>
+                        <i class="fa-solid fa-circle-check metric-icon text-green"></i>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h3>Warning Status</h3>
+                            <div class="metric-val" id="warning-servers-val">0</div>
+                        </div>
+                        <i class="fa-solid fa-triangle-exclamation metric-icon text-yellow"></i>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-info">
+                            <h3>Critical Alerts</h3>
+                            <div class="metric-val" id="critical-servers-val">0</div>
+                        </div>
+                        <i class="fa-solid fa-circle-xmark metric-icon text-red"></i>
+                    </div>
+                </div>
+
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Server Fleet Status</h2>
+                <div class="servers-status-grid" id="servers-fleet-grid">
+                    <!-- Dynamic server cards -->
+                </div>
+            </section>
+
+            <!-- SERVER DETAILS SECTION -->
+            <section id="details-section" class="view-section">
+                <div class="server-selector-container">
+                    <h2 style="font-size: 1.25rem; font-weight: 600;">Server Metric Deep-dive</h2>
+                    <select class="server-select-dropdown" id="server-select" onchange="renderServerDetails(this.value)">
+                        <!-- Dynamic options -->
+                    </select>
+                </div>
+
+                <div id="no-server-details" style="display: none; text-align: center; padding: 3rem; color: var(--text-secondary);">
+                    <i class="fa-solid fa-ban" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>No successful scan details available for this server.</p>
+                </div>
+
+                <div id="server-details-content">
+                    <div class="server-detail-layout">
+                        <!-- Left pane: CPU Line Chart -->
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-microchip text-blue"></i> SQL CPU Utilization History (Past Hour)</h3>
+                            <div class="chart-container">
+                                <canvas id="cpuHistoryChart"></canvas>
+                            </div>
+                        </div>
+                        <!-- Right pane: Server health & details -->
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-heart-pulse"></i> Overall Health Summary</h3>
+                            <div class="flex items-center justify-between" style="margin-top: 1rem;">
+                                <div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary);">HEALTH STATUS</div>
+                                    <div style="font-size: 1.4rem; font-weight: 700; margin-top: 0.25rem;" id="server-detail-health-status">-</div>
+                                </div>
+                                <div class="score-circle" id="server-detail-health-score">-</div>
+                            </div>
+                            <div class="server-card-details" style="margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+                                <div class="detail-row">
+                                    <span>Average Engine CPU</span>
+                                    <span id="detail-avg-cpu">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Max Engine CPU</span>
+                                    <span id="detail-max-cpu">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>System RAM (OS Free)</span>
+                                    <span id="detail-free-ram">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Page Life Expectancy</span>
+                                    <span id="detail-ple">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Cache Hit Ratio</span>
+                                    <span id="detail-cache-hit">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Active Connections</span>
+                                    <span id="detail-active-conns">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2col">
+                        <!-- Disk Capacity Chart -->
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-hard-drive text-green"></i> Drive Volumes Capacity (Used vs Free)</h3>
+                            <div class="chart-container">
+                                <canvas id="storageVolumeChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Recommendation items -->
+                        <div class="chart-card">
+                            <h3><i class="fa-solid fa-circle-exclamation text-yellow"></i> Action Items</h3>
+                            <div class="recs-list" id="server-detail-action-list" style="overflow-y: auto; max-height: 250px;">
+                                <!-- Dynamic action items -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Database Files Allocation</h2>
+                        </div>
+                        <table id="db-files-table">
+                            <thead>
+                                <tr>
+                                    <th>Database</th>
+                                    <th>Logical Name</th>
+                                    <th>Type</th>
+                                    <th>Allocated Size (MB)</th>
+                                    <th>Max Size (MB)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECOMMENDATIONS SECTION -->
+            <section id="recommendations-section" class="view-section">
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem;">Consolidated Recommendations & Capacity Insights</h2>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Infrastructure Findings</h2>
+                    </div>
+                    <table id="findings-table">
+                        <thead>
+                            <tr>
+                                <th>Server</th>
+                                <th>Category</th>
+                                <th>Severity</th>
+                                <th>Metric / Indicator</th>
+                                <th>Insight / Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic findings -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">Actionable Checklist</h2>
+                <div class="recs-list" id="consolidated-recs-list">
+                    <!-- Dynamic rec items -->
+                </div>
+            </section>
+
+            <!-- UNUSED OBJECTS SECTION -->
+            <section id="unused-objects-section" class="view-section">
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem;">Unused Indexes & Tables Analysis</h2>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Unused Indexes (Candidates for Removal)</h2>
+                    </div>
+                    <table id="unused-indexes-table">
+                        <thead>
+                            <tr>
+                                <th>Server</th>
+                                <th>Database</th>
+                                <th>Table Name</th>
+                                <th>Index Name</th>
+                                <th>Index Type</th>
+                                <th>Writes (Updates)</th>
+                                <th>Size (MB)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic indexes -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Unused Tables (Zero reads since database startup)</h2>
+                    </div>
+                    <table id="unused-tables-table">
+                        <thead>
+                            <tr>
+                                <th>Server</th>
+                                <th>Database</th>
+                                <th>Table Name</th>
+                                <th>Rows</th>
+                                <th>Size (MB)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic tables -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Data Injection Block -->
+    <script id="analyzer-data" type="application/json">
+        {"scan_metadata": {"timestamp": "2026-07-21T14:02:51.959078", "duration_seconds": 2.64, "server_count": 1}, "servers": {"TMS": {"status": "success", "host": "10.90.4.218", "instance": "MSSQLSERVER", "timestamp": "2026-07-21T14:02:51.960013", "error": null, "metrics": {"cpu": {"status": "success", "duration_sec": 0.08, "data": {"avg_sql_cpu_pct": 0.0, "max_sql_cpu_pct": 0, "avg_system_cpu_pct": 1.02, "avg_other_cpu_pct": 1.02, "history": [{"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 2, "other_cpu_pct": 2}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}, {"sql_cpu_pct": 0, "system_cpu_pct": 1, "other_cpu_pct": 1}]}, "error": null}, "ram": {"status": "success", "duration_sec": 0.114, "data": {"total_physical_memory_mb": 40959, "available_physical_memory_mb": 3790, "used_physical_memory_mb": 37168, "free_physical_memory_pct": 9.25, "sql_physical_memory_in_use_mb": 30044, "sql_memory_utilization_pct": 86, "page_life_expectancy_sec": 1125876, "buffer_cache_hit_ratio_pct": 100.0, "target_server_memory_mb": 36468.59, "total_server_memory_mb": 34770.44}, "error": null}, "storage": {"status": "success", "duration_sec": 0.156, "data": {"volumes": [{"mount_point": "C:\\", "volume_name": "", "total_mb": 306583, "free_mb": 266831, "used_mb": 39752, "free_pct": 87.03, "used_pct": 12.97}, {"mount_point": "E:\\", "volume_name": "SQLData", "total_mb": 1048558, "free_mb": 469838, "used_mb": 578720, "free_pct": 44.81, "used_pct": 55.19}, {"mount_point": "F:\\", "volume_name": "SQLLog", "total_mb": 716782, "free_mb": 716470, "used_mb": 312, "free_pct": 99.96, "used_pct": 0.04}, {"mount_point": "G:\\", "volume_name": "SQLTemp", "total_mb": 102382, "free_mb": 34237, "used_mb": 68145, "free_pct": 33.44, "used_pct": 66.56}], "db_files": [{"database_name": "master", "file_logical_name": "master", "file_type": "ROWS", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\master.mdf", "size_mb": 20, "max_size_mb": -1}, {"database_name": "master", "file_logical_name": "mastlog", "file_type": "LOG", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\mastlog.ldf", "size_mb": 4, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "tempdev", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb.mdf", "size_mb": 3, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "templog", "file_type": "LOG", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\templog.ldf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp2", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_2.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp3", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_3.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp4", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_4.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp5", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_5.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp6", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_6.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp7", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_7.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "tempdb", "file_logical_name": "temp8", "file_type": "ROWS", "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_8.ndf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "model", "file_logical_name": "modeldev", "file_type": "ROWS", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\model.mdf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "model", "file_logical_name": "modellog", "file_type": "LOG", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\modellog.ldf", "size_mb": 8, "max_size_mb": -1}, {"database_name": "msdb", "file_logical_name": "MSDBData", "file_type": "ROWS", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\MSDBData.mdf", "size_mb": 195, "max_size_mb": -1}, {"database_name": "msdb", "file_logical_name": "MSDBLog", "file_type": "LOG", "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\MSDBLog.ldf", "size_mb": 194, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "TMS", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\TMS.mdf", "size_mb": 51972, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "TMSLite_log", "file_type": "LOG", "physical_path": "F:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\TMS_log.ldf", "size_mb": 161, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-1", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-1.ndf", "size_mb": 15489, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-2", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-2.ndf", "size_mb": 16022, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-3", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-3.ndf", "size_mb": 15436, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-4", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-4.ndf", "size_mb": 15326, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-5", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-5.ndf", "size_mb": 15139, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-6", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-6.ndf", "size_mb": 15729, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-7", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-7.ndf", "size_mb": 15993, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-8", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-8.ndf", "size_mb": 15748, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-9", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-9.ndf", "size_mb": 15730, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG1-10", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-10.ndf", "size_mb": 15787, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-1", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-1.ndf", "size_mb": 13900, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-2", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-2.ndf", "size_mb": 12850, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-3", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-3.ndf", "size_mb": 12850, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-4", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-4.ndf", "size_mb": 13200, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-5", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-5.ndf", "size_mb": 13550, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-6", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-6.ndf", "size_mb": 13550, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-7", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-7.ndf", "size_mb": 13900, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-8", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-8.ndf", "size_mb": 13900, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-9", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-9.ndf", "size_mb": 13900, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG2-10", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-10.ndf", "size_mb": 13900, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-1", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-1.ndf", "size_mb": 12500, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-2", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-2.ndf", "size_mb": 11450, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-3", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-3.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-4", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-4.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-5", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-5.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-6", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-6.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-7", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-7.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-8", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-8.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-9", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-9.ndf", "size_mb": 11800, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG3-10", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-10.ndf", "size_mb": 12150, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-1", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-1.ndf", "size_mb": 11395, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-2", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-2.ndf", "size_mb": 9984, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-3", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-3.ndf", "size_mb": 9975, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-4", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-4.ndf", "size_mb": 11098, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-5", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-5.ndf", "size_mb": 11450, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-6", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-6.ndf", "size_mb": 11043, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-7", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-7.ndf", "size_mb": 11117, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-8", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-8.ndf", "size_mb": 11362, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-9", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-9.ndf", "size_mb": 10965, "max_size_mb": -1}, {"database_name": "TMS", "file_logical_name": "FG4-10", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-10.ndf", "size_mb": 10048, "max_size_mb": -1}, {"database_name": "SourceOfFund", "file_logical_name": "SourceOfFund", "file_type": "ROWS", "physical_path": "E:\\Program Files 2\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\SourceOfFund.mdf", "size_mb": 6220, "max_size_mb": -1}, {"database_name": "SourceOfFund", "file_logical_name": "SourceOfFund_log", "file_type": "LOG", "physical_path": "E:\\Program Files 2\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\SourceOfFund_log.ldf", "size_mb": 3, "max_size_mb": -1}, {"database_name": "IdentityServer", "file_logical_name": "IdentityServer", "file_type": "ROWS", "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\IdentityServer.mdf", "size_mb": 520, "max_size_mb": -1}, {"database_name": "IdentityServer", "file_logical_name": "IdentityServer_log", "file_type": "LOG", "physical_path": "F:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\IdentityServer_log.ldf", "size_mb": 3, "max_size_mb": -1}]}, "error": null}, "sql_instance": {"status": "success", "duration_sec": 0.204, "data": {"active_connections": 18, "batch_requests_per_sec": 1144043, "sql_compilations_per_sec": 715091, "sql_recompilations_per_sec": 19345, "session_stats": [{"database_name": "master", "status": "running", "session_count": 1, "total_cpu_ms": 125, "total_logical_reads": 570}, {"database_name": "master", "status": "sleeping", "session_count": 9, "total_cpu_ms": 3717, "total_logical_reads": 236585}, {"database_name": "msdb", "status": "sleeping", "session_count": 3, "total_cpu_ms": 5463, "total_logical_reads": 127321}, {"database_name": "TMS", "status": "sleeping", "session_count": 5, "total_cpu_ms": 162905, "total_logical_reads": 1233234}]}, "error": null}, "unused_objects": {"status": "success", "duration_sec": 1.581, "data": {"unused_indexes": [], "unused_tables": [{"database_name": "TMS", "table_name": "Logs", "row_count": 10205368866, "size_mb": 11226598}, {"database_name": "TMS", "table_name": "TransactionReceipts", "row_count": 1243028871, "size_mb": 4021490}, {"database_name": "TMS", "table_name": "ReceiptBodyParams", "row_count": 6317659656, "size_mb": 554036}, {"database_name": "TMS", "table_name": "ReceiptBodyParams_Old", "row_count": 6120799902, "size_mb": 511200}, {"database_name": "TMS", "table_name": "ProviderServiceRequests", "row_count": 4411582749, "size_mb": 402808}, {"database_name": "TMS", "table_name": "ActionLogs_Old", "row_count": 6110684055, "size_mb": 358472}, {"database_name": "TMS", "table_name": "Requests", "row_count": 1299824505, "size_mb": 340509}, {"database_name": "TMS", "table_name": "Logs_Temp", "row_count": 307759536, "size_mb": 338730}, {"database_name": "TMS", "table_name": "ProviderServiceResponseParams", "row_count": 3255507486, "size_mb": 277339}, {"database_name": "TMS", "table_name": "Transactions", "row_count": 1243029123, "size_mb": 189707}, {"database_name": "TMS", "table_name": "ProviderServiceRequestParams", "row_count": 2496817197, "size_mb": 179928}, {"database_name": "TMS", "table_name": "ProviderServiceResponses", "row_count": 2579948721, "size_mb": 170441}, {"database_name": "TMS", "table_name": "TransactionReceipts_Temp", "row_count": 38521224, "size_mb": 123536}, {"database_name": "TMS", "table_name": "ProviderTransactionResponses", "row_count": 1122287040, "size_mb": 104003}, {"database_name": "TMS", "table_name": "AccountTransactionCommissions", "row_count": 1235928582, "size_mb": 85443}, {"database_name": "TMS", "table_name": "InquiryBills", "row_count": 932523858, "size_mb": 84551}, {"database_name": "TMS", "table_name": "TransactionBalanceTypes", "row_count": 1243029123, "size_mb": 71522}, {"database_name": "TMS", "table_name": "InquiryBillDetails", "row_count": 500737419, "size_mb": 44560}, {"database_name": "TMS", "table_name": "PayedBills", "row_count": 453384666, "size_mb": 25365}, {"database_name": "TMS", "table_name": "ReceiptBodyParams_Temp", "row_count": 193622058, "size_mb": 16857}, {"database_name": "TMS", "table_name": "ActionLogs_Temp", "row_count": 197030862, "size_mb": 12285}, {"database_name": "TMS", "table_name": "ProviderServiceRequests_Temp", "row_count": 134590302, "size_mb": 12261}, {"database_name": "TMS", "table_name": "Requests_Temp", "row_count": 40067433, "size_mb": 10493}, {"database_name": "TMS", "table_name": "ProviderServiceResponseParams_Temp", "row_count": 94049109, "size_mb": 7785}, {"database_name": "TMS", "table_name": "Transactions_Temp", "row_count": 38521224, "size_mb": 5870}, {"database_name": "TMS", "table_name": "ProviderServiceRequestParams_Temp", "row_count": 75508209, "size_mb": 5439}, {"database_name": "TMS", "table_name": "FailedRequestStatusCodes", "row_count": 57043791, "size_mb": 5262}, {"database_name": "TMS", "table_name": "ProviderServiceResponses_Temp", "row_count": 78473115, "size_mb": 5181}, {"database_name": "TMS", "table_name": "ProviderTransactionResponses_Temp", "row_count": 34765920, "size_mb": 3215}, {"database_name": "TMS", "table_name": "AccountTransactionCommissions_Temp", "row_count": 38322333, "size_mb": 2646}, {"database_name": "TMS", "table_name": "InquiryBills_Temp", "row_count": 25637157, "size_mb": 2324}, {"database_name": "TMS", "table_name": "TransactionBalanceTypes_Temp", "row_count": 38521224, "size_mb": 2214}, {"database_name": "TMS", "table_name": "InquiryBillDetails_Temp", "row_count": 9278199, "size_mb": 820}, {"database_name": "TMS", "table_name": "PayedBills_Temp", "row_count": 12496806, "size_mb": 697}, {"database_name": "TMS", "table_name": "FailedRequestStatusCodes_Temp", "row_count": 1577709, "size_mb": 146}, {"database_name": "TMS", "table_name": "RetryRequests", "row_count": 24507, "size_mb": 80}, {"database_name": "TMS", "table_name": "TransferRequests", "row_count": 7497, "size_mb": 21}, {"database_name": "TMS", "table_name": "RetryRequests_Temp", "row_count": 1134, "size_mb": 5}, {"database_name": "TMS", "table_name": "AccountTypeProfileDenominations", "row_count": 67787, "size_mb": 3}, {"database_name": "TMS", "table_name": "AccountTypeProfileCommissions", "row_count": 48528, "size_mb": 2}, {"database_name": "TMS", "table_name": "RefundRequests", "row_count": 22470, "size_mb": 2}, {"database_name": "TMS", "table_name": "ProviderDenominationParameters", "row_count": 11398, "size_mb": 1}, {"database_name": "TMS", "table_name": "DenominationReceiptParams", "row_count": 16250, "size_mb": 1}, {"database_name": "TMS", "table_name": "Denominations", "row_count": 2373, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationServiceCategories", "row_count": 3723, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationServiceProviders", "row_count": 2371, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationTaxes", "row_count": 39, "size_mb": 0}, {"database_name": "TMS", "table_name": "DepositDeclineReason", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "Deposits", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "DepositStatus", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "DepositTransactions", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "DepositTransactions_Temp", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "DepositTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "Entities", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "__EFMigrationsHistory", "row_count": 239, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountCommissions", "row_count": 11562, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountConfigurations", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountDenominations", "row_count": 12055, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountFees", "row_count": 9125, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountProfileTypeReportTypes", "row_count": 186, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountReportTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountTransactionCommissionHistories", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Alignments", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Banks", "row_count": 8, "size_mb": 0}, {"database_name": "TMS", "table_name": "BillPaymentModes", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "CardTypes", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ChannelExceptionLogs", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Commissions", "row_count": 2059, "size_mb": 0}, {"database_name": "TMS", "table_name": "CommissionTypes", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "ConsumerServiceCategories", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Currencies", "row_count": 5, "size_mb": 0}, {"database_name": "TMS", "table_name": "CurrencyExchanges", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "DemonationEntities", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationBalanceTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationCommissions", "row_count": 2800, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationEntities", "row_count": 2035, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationFees", "row_count": 1873, "size_mb": 0}, {"database_name": "TMS", "table_name": "DenominationReceiptData", "row_count": 2307, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderDenominationStatusCodes", "row_count": 6, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderResponseStatusCodes", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "PaymentModes", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "PendingPaymentCards", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "PendingPaymentCardStatuses", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Profiles", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProfitSummaryReports", "row_count": 931, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderStatusCodes", "row_count": 853, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderStatusCodes_L1", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderServiceResponseParamsResults", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ProviderServiceRequestStatus", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "AccountTypeProfileFees", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "Fees", "row_count": 2125, "size_mb": 0}, {"database_name": "TMS", "table_name": "FeesTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "FontSize", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Governorates", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "InsertLogs", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "Parameters", "row_count": 322, "size_mb": 0}, {"database_name": "TMS", "table_name": "ParentGroups", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "RefundRequestStatus", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "RefundRequestTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "ReportParameters", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "ReportTypeParameters", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "ReportTypes", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "RequestHistories", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ReceiptParameterTypes", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransactionCommissionStatus", "row_count": 5, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransactionHistories", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "RequestStatus", "row_count": 9, "size_mb": 0}, {"database_name": "TMS", "table_name": "RequestTypes", "row_count": 17, "size_mb": 0}, {"database_name": "TMS", "table_name": "Restaurants", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "RetryRequestConfigurations", "row_count": 28, "size_mb": 0}, {"database_name": "TMS", "table_name": "RetryRequestConfigurationsSettings", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransferRequests_Temp", "row_count": 189, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransferSubCategories", "row_count": 23, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransferCategories", "row_count": 6, "size_mb": 0}, {"database_name": "TMS", "table_name": "TransferRequestDetails", "row_count": 433, "size_mb": 0}, {"database_name": "TMS", "table_name": "RetryRequestTypes", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceBalanceTypes", "row_count": 67, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogActionParameters", "row_count": 8, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogActionParameterSources", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogActions", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogDenominationParameters", "row_count": 4338, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogDenominationTriggers", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogExtraDataLevels", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogExtraDataParams", "row_count": 4, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogParameters", "row_count": 88, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogParamValueModes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogParamValueTypes", "row_count": 9, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogResults", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogTriggerContinueStatus", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogTriggerEventTypes", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogTriggers", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCatalogTriggerWhenTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCategories", "row_count": 913, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceCategoryListTypes", "row_count": 2, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceEntities", "row_count": 197, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceGroups", "row_count": 25, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceProviders", "row_count": 228, "size_mb": 0}, {"database_name": "TMS", "table_name": "Services", "row_count": 288, "size_mb": 0}, {"database_name": "TMS", "table_name": "ServiceTypes", "row_count": 7, "size_mb": 0}, {"database_name": "TMS", "table_name": "StatusCodes", "row_count": 340, "size_mb": 0}, {"database_name": "TMS", "table_name": "StatusCodes_L1", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "SubRequests", "row_count": 63, "size_mb": 0}, {"database_name": "TMS", "table_name": "SubRequests_Temp", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "SubRequestStatus", "row_count": 3, "size_mb": 0}, {"database_name": "TMS", "table_name": "SwitchCode_L1Team", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "sysdiagrams", "row_count": 0, "size_mb": 0}, {"database_name": "TMS", "table_name": "SystemConfigurations", "row_count": 1, "size_mb": 0}, {"database_name": "TMS", "table_name": "Taxes", "row_count": 35, "size_mb": 0}, {"database_name": "TMS", "table_name": "TaxTypes", "row_count": 1, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "BalanceHistories", "row_count": 33690518, "size_mb": 3570}, {"database_name": "SourceOfFund", "table_name": "HoldBalances", "row_count": 17342198, "size_mb": 1789}, {"database_name": "SourceOfFund", "table_name": "POSSettlements", "row_count": 0, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "sysdiagrams", "row_count": 1, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "TempLogs", "row_count": 0, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "BalanceLogs", "row_count": 0, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "BalanceTypes", "row_count": 4, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "HoldBalanceHistories", "row_count": 246, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "__EFMigrationsHistory", "row_count": 57, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "AccountBalanceTypes", "row_count": 76, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "AccountCommissions", "row_count": 2949, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "AccountServiceAvailableBalances", "row_count": 70, "size_mb": 0}, {"database_name": "SourceOfFund", "table_name": "AccountServiceBalances", "row_count": 70, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "UserTokens_Backup", "row_count": 75485, "size_mb": 196}, {"database_name": "IdentityServer", "table_name": "UserTokens", "row_count": 4667, "size_mb": 12}, {"database_name": "IdentityServer", "table_name": "userTokens_backup_1_5_2024", "row_count": 273, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "UserTypes", "row_count": 3, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "__EFMigrationsHistory", "row_count": 93, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountBalanceTransferPoolMapping", "row_count": 2003, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountChannelHistories", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountChannels", "row_count": 59, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountChannelTypes", "row_count": 45, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountMappingValidation", "row_count": 104, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountOwnerContacts", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountOwners", "row_count": 60, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountRelationMappings", "row_count": 60, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountRequest", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Accounts", "row_count": 75, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountTransferRequest", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountTypeBalanceTransferConfiguration", "row_count": 1001, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountTypeProfileBalanceZone", "row_count": 157, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountTypeProfiles", "row_count": 79, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AccountTypes", "row_count": 42, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Activity", "row_count": 6021, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetRoleClaims", "row_count": 6, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetRoles", "row_count": 12, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetUserClaims", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetUserLogins", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetUserRoles", "row_count": 13, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetUsers", "row_count": 54, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "AspNetUserTokens", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "BalanceTransferPool", "row_count": 4, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "BalanceZone", "row_count": 3, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelCategories", "row_count": 4, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelIdentifiers", "row_count": 76, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelOwners", "row_count": 4, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelPaymentMethods", "row_count": 5, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Channels", "row_count": 58, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelSims", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "ChannelTypes", "row_count": 13, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "DemonationEntities", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Entities", "row_count": 1, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Genders", "row_count": 2, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Governorates", "row_count": 28, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "OTPs", "row_count": 0, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Permessions", "row_count": 18, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "PermissionGroups", "row_count": 10, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Profiles", "row_count": 6, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Regions", "row_count": 299, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "RolePermissions", "row_count": 2, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "Roles", "row_count": 1, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "sysdiagrams", "row_count": 1, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "TransferReason", "row_count": 15, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "TransferTypes", "row_count": 2, "size_mb": 0}, {"database_name": "IdentityServer", "table_name": "UserRoles", "row_count": 5, "size_mb": 0}]}, "error": null}}, "analysis": {"health_status": "HEALTHY", "health_score": 90, "recommendations": ["CPU is underutilized (Avg: 0.0%). Consider downsizing vCPUs or consolidating databases.", "Review 214 unused tables occupying 19209415.00 MB. Archive or drop them if no longer needed."], "findings": [{"category": "CPU", "severity": "LOW", "metric": "Average CPU: 0.0%", "description": "SQL Server CPU usage is low (Avg: 0.0%, Threshold: 15.0%)."}, {"category": "Database Tables", "severity": "LOW", "metric": "214 Unused Tables", "description": "Found 214 tables with zero reads since startup, occupying 19209415.00 MB."}]}}}}
+    </script>
+
+    <script>
+        // Global variables
+        let reportData = {};
+        let activeCharts = {};
+
+        // Parse injected data
+        try {
+            const rawData = document.getElementById("analyzer-data").textContent;
+            reportData = JSON.parse(rawData);
+        } catch (e) {
+            console.error("Failed to parse analysis data", e);
+        }
+
+        // Initialize dashboard
+        document.addEventListener("DOMContentLoaded", () => {
+            if (reportData && reportData.scan_metadata) {
+                // Set Header metadata
+                document.getElementById("scan-time").innerText = new Date(reportData.scan_metadata.timestamp).toLocaleString();
+                document.getElementById("scan-duration").innerText = reportData.scan_metadata.duration_seconds + "s";
+                
+                initOverview();
+                initServerSelect();
+                initConsolidatedRecs();
+                initUnusedObjects();
+            }
+        });
+
+        // Switch Views
+        function switchView(viewId) {
+            // Set nav buttons inactive
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+            // Set target active
+            const eventTarget = event ? event.currentTarget : null;
+            if (eventTarget) {
+                eventTarget.classList.add("active");
+            } else {
+                // Find nav button matches path
+                document.querySelectorAll(".nav-btn").forEach(btn => {
+                    if (btn.innerText.toLowerCase().includes(viewId)) btn.classList.add("active");
+                });
+            }
+
+            // Hide all sections
+            document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+            // Show target section
+            document.getElementById(viewId + "-section").classList.add("active");
+            
+            if (viewId === 'details') {
+                const select = document.getElementById("server-select");
+                if (select.value) {
+                    renderServerDetails(select.value);
+                }
+            }
+        }
+
+        // Initialize Overview Dashboard
+        function initOverview() {
+            const servers = reportData.servers || {};
+            const serverNames = Object.keys(servers);
+            
+            let total = serverNames.length;
+            let healthy = 0;
+            let warning = 0;
+            let critical = 0;
+            
+            const fleetGrid = document.getElementById("servers-fleet-grid");
+            fleetGrid.innerHTML = "";
+            
+            serverNames.forEach(name => {
+                const data = servers[name];
+                const analysis = data.analysis || {};
+                const status = data.status || "failed";
+                const health = analysis.health_status || "CRITICAL";
+                const score = analysis.health_score || 0;
+                
+                if (status === "failed") {
+                    critical++;
+                } else if (health === "HEALTHY") {
+                    healthy++;
+                } else if (health === "WARNING") {
+                    warning++;
+                } else {
+                    critical++;
+                }
+                
+                // Create server card
+                const card = document.createElement("div");
+                card.className = "server-status-card";
+                card.onclick = () => {
+                    document.getElementById("server-select").value = name;
+                    switchView("details");
+                };
+                
+                let healthClass = "critical";
+                let badgeClass = "bg-critical";
+                if (status === "success") {
+                    if (health === "HEALTHY") { healthClass = "healthy"; badgeClass = "bg-healthy"; }
+                    else if (health === "WARNING") { healthClass = "warning"; badgeClass = "bg-warning"; }
+                }
+                
+                const recsCount = analysis.recommendations ? analysis.recommendations.length : 0;
+                const cpuVal = data.metrics?.cpu?.data?.avg_sql_cpu_pct ?? "-";
+                const ramVal = data.metrics?.ram?.data?.free_physical_memory_pct ?? "-";
+                
+                card.innerHTML = `
+                    <div class="status-badge-strip ${badgeClass}"></div>
+                    <div class="server-card-header">
+                        <div>
+                            <h2>${name}</h2>
+                            <p style="font-size:0.75rem; color:var(--text-secondary);">${data.host}</p>
+                        </div>
+                        <div class="score-circle ${healthClass}">${status === "success" ? score : "!"}</div>
+                    </div>
+                    <div class="server-card-details">
+                        <div class="detail-row">
+                            <span>Status</span>
+                            <span class="status-pill ${healthClass}">${status === "success" ? health : "FAILED"}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Avg CPU Usage</span>
+                            <span>${cpuVal}%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>OS Free RAM</span>
+                            <span>${ramVal}%</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Recommendations</span>
+                            <span>${recsCount} items</span>
+                        </div>
+                    </div>
+                `;
+                
+                fleetGrid.appendChild(card);
+            });
+            
+            document.getElementById("total-servers-val").innerText = total;
+            document.getElementById("healthy-servers-val").innerText = healthy;
+            document.getElementById("warning-servers-val").innerText = warning;
+            document.getElementById("critical-servers-val").innerText = critical;
+        }
+
+        // Initialize server select dropdown
+        function initServerSelect() {
+            const select = document.getElementById("server-select");
+            select.innerHTML = "";
+            const servers = reportData.servers || {};
+            
+            Object.keys(servers).forEach(name => {
+                const opt = document.createElement("option");
+                opt.value = name;
+                opt.text = name;
+                select.appendChild(opt);
+            });
+        }
+
+        // Render Server Details View
+        function renderServerDetails(serverName) {
+            const server = reportData.servers[serverName];
+            if (!server) return;
+            
+            if (server.status === "failed") {
+                document.getElementById("no-server-details").style.display = "block";
+                document.getElementById("server-details-content").style.display = "none";
+                return;
+            }
+            
+            document.getElementById("no-server-details").style.display = "none";
+            document.getElementById("server-details-content").style.display = "block";
+            
+            const analysis = server.analysis || {};
+            const metrics = server.metrics || {};
+            
+            const health = analysis.health_status || "CRITICAL";
+            const score = analysis.health_score ?? 0;
+            
+            let healthClass = "critical";
+            if (health === "HEALTHY") healthClass = "healthy";
+            else if (health === "WARNING") healthClass = "warning";
+            
+            // Set general detail tags
+            const healthStatusEl = document.getElementById("server-detail-health-status");
+            healthStatusEl.innerText = health;
+            healthStatusEl.className = "";
+            if (health === "HEALTHY") healthStatusEl.style.color = "var(--accent-success)";
+            else if (health === "WARNING") healthStatusEl.style.color = "var(--accent-warning)";
+            else healthStatusEl.style.color = "var(--accent-danger)";
+            
+            const scoreEl = document.getElementById("server-detail-health-score");
+            scoreEl.innerText = score;
+            scoreEl.className = `score-circle ${healthClass}`;
+            
+            const cpuData = metrics.cpu?.data || {};
+            const ramData = metrics.ram?.data || {};
+            const storageData = metrics.storage?.data || {};
+            const sqlData = metrics.sql_instance?.data || {};
+            
+            document.getElementById("detail-avg-cpu").innerText = (cpuData.avg_sql_cpu_pct ?? "-") + "%";
+            document.getElementById("detail-max-cpu").innerText = (cpuData.max_sql_cpu_pct ?? "-") + "%";
+            document.getElementById("detail-free-ram").innerText = (ramData.free_physical_memory_pct ?? "-") + "%";
+            document.getElementById("detail-ple").innerText = (ramData.page_life_expectancy_sec ?? "-") + "s";
+            document.getElementById("detail-cache-hit").innerText = (ramData.buffer_cache_hit_ratio_pct ?? "-") + "%";
+            document.getElementById("detail-active-conns").innerText = sqlData.active_connections ?? "-";
+            
+            // Render action items lists
+            const actionList = document.getElementById("server-detail-action-list");
+            actionList.innerHTML = "";
+            const recs = analysis.recommendations || [];
+            recs.forEach(r => {
+                const item = document.createElement("div");
+                item.className = `rec-item ${healthClass}`;
+                item.innerHTML = `
+                    <i class="fa-solid fa-circle-info rec-item-icon text-blue"></i>
+                    <div class="rec-item-content">
+                        <p style="color:var(--text-primary); font-size:0.85rem;">${r}</p>
+                    </div>
+                `;
+                actionList.appendChild(item);
+            });
+            
+            // Render database files table
+            const filesTableBody = document.querySelector("#db-files-table tbody");
+            filesTableBody.innerHTML = "";
+            const files = storageData.db_files || [];
+            files.forEach(f => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><strong>${f.database_name}</strong></td>
+                    <td>${f.file_logical_name}</td>
+                    <td>${f.file_type}</td>
+                    <td style="text-align:right">${f.size_mb.toLocaleString()}</td>
+                    <td style="text-align:right">${f.max_size_mb === -1 ? 'Unlimited' : f.max_size_mb.toLocaleString()}</td>
+                `;
+                filesTableBody.appendChild(tr);
+            });
+            
+            // Render Charts
+            renderCPUChart(cpuData);
+            renderStorageChart(storageData);
+        }
+
+        // Render CPU Chart via Chart.js
+        function renderCPUChart(cpuData) {
+            if (activeCharts["cpu"]) {
+                activeCharts["cpu"].destroy();
+            }
+            
+            const history = cpuData.history || [];
+            const labels = history.map((_, i) => `${i + 1}m ago`).reverse();
+            const sqlCPU = history.map(h => h.sql_cpu_pct).reverse();
+            const systemCPU = history.map(h => h.system_cpu_pct).reverse();
+            
+            const ctx = document.getElementById('cpuHistoryChart').getContext('2d');
+            activeCharts["cpu"] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'SQL Server Process CPU %',
+                            data: sqlCPU,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Total Host CPU %',
+                            data: systemCPU,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.05)',
+                            fill: false,
+                            tension: 0.3,
+                            borderWidth: 1.5,
+                            borderDash: [5, 5]
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            grid: { color: '#374151' },
+                            ticks: { color: '#9ca3af' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { color: '#f9fafb', boxWidth: 12, font: { family: 'Outfit' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Storage Chart
+        function renderStorageChart(storageData) {
+            if (activeCharts["storage"]) {
+                activeCharts["storage"].destroy();
+            }
+            
+            const volumes = storageData.volumes || [];
+            const labels = volumes.map(v => v.mount_point);
+            const usedSpace = volumes.map(v => v.used_mb);
+            const freeSpace = volumes.map(v => v.free_mb);
+            
+            const ctx = document.getElementById('storageVolumeChart').getContext('2d');
+            activeCharts["storage"] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Used Space (MB)',
+                            data: usedSpace,
+                            backgroundColor: '#ef4444',
+                        },
+                        {
+                            label: 'Free Space (MB)',
+                            data: freeSpace,
+                            backgroundColor: '#10b981',
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            stacked: true,
+                            grid: { color: '#374151' },
+                            ticks: { color: '#9ca3af' }
+                        },
+                        x: {
+                            stacked: true,
+                            grid: { display: false },
+                            ticks: { color: '#9ca3af' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: { color: '#f9fafb', boxWidth: 12, font: { family: 'Outfit' } }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize Consolidated Recommendations Tab
+        function initConsolidatedRecs() {
+            const servers = reportData.servers || {};
+            const findingsBody = document.querySelector("#findings-table tbody");
+            const consolidatedRecsList = document.getElementById("consolidated-recs-list");
+            
+            findingsBody.innerHTML = "";
+            consolidatedRecsList.innerHTML = "";
+            
+            let findingCount = 0;
+            
+            Object.keys(servers).forEach(name => {
+                const data = servers[name];
+                const analysis = data.analysis || {};
+                const findings = analysis.findings || [];
+                const recs = analysis.recommendations || [];
+                
+                findings.forEach(f => {
+                    findingCount++;
+                    const tr = document.createElement("tr");
+                    const sev = f.severity.toLowerCase();
+                    tr.innerHTML = `
+                        <td><strong>${name}</strong></td>
+                        <td><i class="fa-solid fa-circle-exclamation text-yellow" style="margin-right:0.4rem;"></i> ${f.category}</td>
+                        <td><span class="badge-issue ${sev}">${f.severity}</span></td>
+                        <td><code>${f.metric}</code></td>
+                        <td>${f.description}</td>
+                    `;
+                    findingsBody.appendChild(tr);
+                });
+                
+                recs.forEach(r => {
+                    const item = document.createElement("div");
+                    const health = analysis.health_status || "CRITICAL";
+                    let statusClass = "critical";
+                    if (health === "HEALTHY") statusClass = "healthy";
+                    else if (health === "WARNING") statusClass = "warning";
+                    
+                    item.className = `rec-item ${statusClass}`;
+                    item.innerHTML = `
+                        <i class="fa-solid fa-list-check rec-item-icon text-blue"></i>
+                        <div class="rec-item-content">
+                            <h4>${name}</h4>
+                            <p>${r}</p>
+                        </div>
+                    `;
+                    consolidatedRecsList.appendChild(item);
+                });
+            });
+            
+            if (findingCount === 0) {
+                findingsBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">No issues or alerts found. All systems operating within normal parameters.</td></tr>`;
+            }
+        }
+
+        // Initialize Unused Objects Tab
+        function initUnusedObjects() {
+            const servers = reportData.servers || {};
+            const idxBody = document.querySelector("#unused-indexes-table tbody");
+            const tblBody = document.querySelector("#unused-tables-table tbody");
+            
+            idxBody.innerHTML = "";
+            tblBody.innerHTML = "";
+            
+            let idxCount = 0;
+            let tblCount = 0;
+            
+            Object.keys(servers).forEach(name => {
+                const data = servers[name];
+                if (data.status === "failed") return;
+                
+                const unused = data.metrics?.unused_objects?.data || {};
+                const idxs = unused.unused_indexes || [];
+                const tbls = unused.unused_tables || [];
+                
+                idxs.forEach(i => {
+                    idxCount++;
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><strong>${name}</strong></td>
+                        <td>${i.database_name}</td>
+                        <td>${i.table_name}</td>
+                        <td><code>${i.index_name}</code></td>
+                        <td>${i.index_type}</td>
+                        <td style="text-align:right">${(i.writes ?? 0).toLocaleString()}</td>
+                        <td style="text-align:right">${(i.size_mb ?? 0).toFixed(2)}</td>
+                    `;
+                    idxBody.appendChild(tr);
+                });
+                
+                tbls.forEach(t => {
+                    tblCount++;
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><strong>${name}</strong></td>
+                        <td>${t.database_name}</td>
+                        <td>${t.table_name}</td>
+                        <td style="text-align:right">${(t.row_count ?? 0).toLocaleString()}</td>
+                        <td style="text-align:right">${(t.size_mb ?? 0).toFixed(2)}</td>
+                    `;
+                    tblBody.appendChild(tr);
+                });
+            });
+            
+            if (idxCount === 0) {
+                idxBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-secondary);">No unused indexes detected.</td></tr>`;
+            }
+            if (tblCount === 0) {
+                tblBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-secondary);">No unused tables detected.</td></tr>`;
+            }
+        }
+    </script>
+</body>
+</html>

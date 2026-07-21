@@ -1,0 +1,42 @@
+# SQL Resource Analyzer Configuration TOML
+
+[global]
+timeout_seconds = 30
+max_workers = 4
+output_directory = "./reports"
+log_level = "INFO"
+
+# Default capacity analyzer thresholds
+[thresholds]
+underutilized_cpu_pct = 15.0     # Average CPU below this is considered underutilized
+underutilized_ram_pct = 20.0     # RAM free avg above this indicates over-provisioning
+low_disk_space_pct = 15.0        # Warn if disk free space percentage falls below this
+unused_index_min_updates = 1000 # Minimum index updates to be considered an unused index candidate if user reads are 0
+active_connections_warning = 200 # Warn if active connections exceed this
+
+# Servers to scan
+# Ensure the executing user has VIEW SERVER STATE permissions on the target SQL Server.
+# [[servers]]
+# name = "LocalDB"
+# host = "."
+# instance = "MSSQLSERVER"
+# auth_type = "windows"            # "windows" or "sql"
+
+[[servers]]
+name = "TMS"
+host = "10.90.4.218"
+port = 1433
+auth_type = "sql"
+username = "AnalyzerAgent"
+password = "An^#$*Ag20@26SQL"
+
+# Example of SQL Auth configuration (Uncomment and configure if needed)
+# [[servers]]
+# name = "TMS"
+# host = "10.90.4.218"
+# port = 1433
+# auth_type = "sql"
+# username = "AnalyzerAgent"
+# password = "An^#$*Ag20@26SQL"
+
+#python -m src.main <-- to run app

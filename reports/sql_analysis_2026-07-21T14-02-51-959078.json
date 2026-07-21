@@ -1,0 +1,2240 @@
+{
+    "scan_metadata": {
+        "timestamp": "2026-07-21T14:02:51.959078",
+        "duration_seconds": 2.64,
+        "server_count": 1
+    },
+    "servers": {
+        "TMS": {
+            "status": "success",
+            "host": "10.90.4.218",
+            "instance": "MSSQLSERVER",
+            "timestamp": "2026-07-21T14:02:51.960013",
+            "error": null,
+            "metrics": {
+                "cpu": {
+                    "status": "success",
+                    "duration_sec": 0.08,
+                    "data": {
+                        "avg_sql_cpu_pct": 0.0,
+                        "max_sql_cpu_pct": 0,
+                        "avg_system_cpu_pct": 1.02,
+                        "avg_other_cpu_pct": 1.02,
+                        "history": [
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 2,
+                                "other_cpu_pct": 2
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            },
+                            {
+                                "sql_cpu_pct": 0,
+                                "system_cpu_pct": 1,
+                                "other_cpu_pct": 1
+                            }
+                        ]
+                    },
+                    "error": null
+                },
+                "ram": {
+                    "status": "success",
+                    "duration_sec": 0.114,
+                    "data": {
+                        "total_physical_memory_mb": 40959,
+                        "available_physical_memory_mb": 3790,
+                        "used_physical_memory_mb": 37168,
+                        "free_physical_memory_pct": 9.25,
+                        "sql_physical_memory_in_use_mb": 30044,
+                        "sql_memory_utilization_pct": 86,
+                        "page_life_expectancy_sec": 1125876,
+                        "buffer_cache_hit_ratio_pct": 100.0,
+                        "target_server_memory_mb": 36468.59,
+                        "total_server_memory_mb": 34770.44
+                    },
+                    "error": null
+                },
+                "storage": {
+                    "status": "success",
+                    "duration_sec": 0.156,
+                    "data": {
+                        "volumes": [
+                            {
+                                "mount_point": "C:\\",
+                                "volume_name": "",
+                                "total_mb": 306583,
+                                "free_mb": 266831,
+                                "used_mb": 39752,
+                                "free_pct": 87.03,
+                                "used_pct": 12.97
+                            },
+                            {
+                                "mount_point": "E:\\",
+                                "volume_name": "SQLData",
+                                "total_mb": 1048558,
+                                "free_mb": 469838,
+                                "used_mb": 578720,
+                                "free_pct": 44.81,
+                                "used_pct": 55.19
+                            },
+                            {
+                                "mount_point": "F:\\",
+                                "volume_name": "SQLLog",
+                                "total_mb": 716782,
+                                "free_mb": 716470,
+                                "used_mb": 312,
+                                "free_pct": 99.96,
+                                "used_pct": 0.04
+                            },
+                            {
+                                "mount_point": "G:\\",
+                                "volume_name": "SQLTemp",
+                                "total_mb": 102382,
+                                "free_mb": 34237,
+                                "used_mb": 68145,
+                                "free_pct": 33.44,
+                                "used_pct": 66.56
+                            }
+                        ],
+                        "db_files": [
+                            {
+                                "database_name": "master",
+                                "file_logical_name": "master",
+                                "file_type": "ROWS",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\master.mdf",
+                                "size_mb": 20,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "master",
+                                "file_logical_name": "mastlog",
+                                "file_type": "LOG",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\mastlog.ldf",
+                                "size_mb": 4,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "tempdev",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb.mdf",
+                                "size_mb": 3,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "templog",
+                                "file_type": "LOG",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\templog.ldf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp2",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_2.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp3",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_3.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp4",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_4.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp5",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_5.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp6",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_6.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp7",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_7.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "tempdb",
+                                "file_logical_name": "temp8",
+                                "file_type": "ROWS",
+                                "physical_path": "G:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\tempdb_mssql_8.ndf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "model",
+                                "file_logical_name": "modeldev",
+                                "file_type": "ROWS",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\model.mdf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "model",
+                                "file_logical_name": "modellog",
+                                "file_type": "LOG",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\modellog.ldf",
+                                "size_mb": 8,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "msdb",
+                                "file_logical_name": "MSDBData",
+                                "file_type": "ROWS",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\MSDBData.mdf",
+                                "size_mb": 195,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "msdb",
+                                "file_logical_name": "MSDBLog",
+                                "file_type": "LOG",
+                                "physical_path": "C:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\DATA\\MSDBLog.ldf",
+                                "size_mb": 194,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "TMS",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\TMS.mdf",
+                                "size_mb": 51972,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "TMSLite_log",
+                                "file_type": "LOG",
+                                "physical_path": "F:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\TMS_log.ldf",
+                                "size_mb": 161,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-1",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-1.ndf",
+                                "size_mb": 15489,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-2",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-2.ndf",
+                                "size_mb": 16022,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-3",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-3.ndf",
+                                "size_mb": 15436,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-4",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-4.ndf",
+                                "size_mb": 15326,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-5",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-5.ndf",
+                                "size_mb": 15139,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-6",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-6.ndf",
+                                "size_mb": 15729,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-7",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-7.ndf",
+                                "size_mb": 15993,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-8",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-8.ndf",
+                                "size_mb": 15748,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-9",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-9.ndf",
+                                "size_mb": 15730,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG1-10",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG1-10.ndf",
+                                "size_mb": 15787,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-1",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-1.ndf",
+                                "size_mb": 13900,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-2",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-2.ndf",
+                                "size_mb": 12850,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-3",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-3.ndf",
+                                "size_mb": 12850,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-4",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-4.ndf",
+                                "size_mb": 13200,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-5",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-5.ndf",
+                                "size_mb": 13550,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-6",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-6.ndf",
+                                "size_mb": 13550,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-7",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-7.ndf",
+                                "size_mb": 13900,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-8",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-8.ndf",
+                                "size_mb": 13900,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-9",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-9.ndf",
+                                "size_mb": 13900,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG2-10",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG2-10.ndf",
+                                "size_mb": 13900,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-1",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-1.ndf",
+                                "size_mb": 12500,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-2",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-2.ndf",
+                                "size_mb": 11450,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-3",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-3.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-4",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-4.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-5",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-5.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-6",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-6.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-7",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-7.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-8",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-8.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-9",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-9.ndf",
+                                "size_mb": 11800,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG3-10",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG3-10.ndf",
+                                "size_mb": 12150,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-1",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-1.ndf",
+                                "size_mb": 11395,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-2",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-2.ndf",
+                                "size_mb": 9984,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-3",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-3.ndf",
+                                "size_mb": 9975,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-4",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-4.ndf",
+                                "size_mb": 11098,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-5",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-5.ndf",
+                                "size_mb": 11450,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-6",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-6.ndf",
+                                "size_mb": 11043,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-7",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-7.ndf",
+                                "size_mb": 11117,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-8",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-8.ndf",
+                                "size_mb": 11362,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-9",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-9.ndf",
+                                "size_mb": 10965,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "file_logical_name": "FG4-10",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\FG4-10.ndf",
+                                "size_mb": 10048,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "file_logical_name": "SourceOfFund",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files 2\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\SourceOfFund.mdf",
+                                "size_mb": 6220,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "file_logical_name": "SourceOfFund_log",
+                                "file_type": "LOG",
+                                "physical_path": "E:\\Program Files 2\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\SourceOfFund_log.ldf",
+                                "size_mb": 3,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "file_logical_name": "IdentityServer",
+                                "file_type": "ROWS",
+                                "physical_path": "E:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\IdentityServer.mdf",
+                                "size_mb": 520,
+                                "max_size_mb": -1
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "file_logical_name": "IdentityServer_log",
+                                "file_type": "LOG",
+                                "physical_path": "F:\\Program Files\\Microsoft SQL Server\\MSSQL15.MSSQLSERVER\\MSSQL\\Data\\IdentityServer_log.ldf",
+                                "size_mb": 3,
+                                "max_size_mb": -1
+                            }
+                        ]
+                    },
+                    "error": null
+                },
+                "sql_instance": {
+                    "status": "success",
+                    "duration_sec": 0.204,
+                    "data": {
+                        "active_connections": 18,
+                        "batch_requests_per_sec": 1144043,
+                        "sql_compilations_per_sec": 715091,
+                        "sql_recompilations_per_sec": 19345,
+                        "session_stats": [
+                            {
+                                "database_name": "master",
+                                "status": "running",
+                                "session_count": 1,
+                                "total_cpu_ms": 125,
+                                "total_logical_reads": 570
+                            },
+                            {
+                                "database_name": "master",
+                                "status": "sleeping",
+                                "session_count": 9,
+                                "total_cpu_ms": 3717,
+                                "total_logical_reads": 236585
+                            },
+                            {
+                                "database_name": "msdb",
+                                "status": "sleeping",
+                                "session_count": 3,
+                                "total_cpu_ms": 5463,
+                                "total_logical_reads": 127321
+                            },
+                            {
+                                "database_name": "TMS",
+                                "status": "sleeping",
+                                "session_count": 5,
+                                "total_cpu_ms": 162905,
+                                "total_logical_reads": 1233234
+                            }
+                        ]
+                    },
+                    "error": null
+                },
+                "unused_objects": {
+                    "status": "success",
+                    "duration_sec": 1.581,
+                    "data": {
+                        "unused_indexes": [],
+                        "unused_tables": [
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Logs",
+                                "row_count": 10205368866,
+                                "size_mb": 11226598
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionReceipts",
+                                "row_count": 1243028871,
+                                "size_mb": 4021490
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReceiptBodyParams",
+                                "row_count": 6317659656,
+                                "size_mb": 554036
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReceiptBodyParams_Old",
+                                "row_count": 6120799902,
+                                "size_mb": 511200
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceRequests",
+                                "row_count": 4411582749,
+                                "size_mb": 402808
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ActionLogs_Old",
+                                "row_count": 6110684055,
+                                "size_mb": 358472
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Requests",
+                                "row_count": 1299824505,
+                                "size_mb": 340509
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Logs_Temp",
+                                "row_count": 307759536,
+                                "size_mb": 338730
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceResponseParams",
+                                "row_count": 3255507486,
+                                "size_mb": 277339
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Transactions",
+                                "row_count": 1243029123,
+                                "size_mb": 189707
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceRequestParams",
+                                "row_count": 2496817197,
+                                "size_mb": 179928
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceResponses",
+                                "row_count": 2579948721,
+                                "size_mb": 170441
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionReceipts_Temp",
+                                "row_count": 38521224,
+                                "size_mb": 123536
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderTransactionResponses",
+                                "row_count": 1122287040,
+                                "size_mb": 104003
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTransactionCommissions",
+                                "row_count": 1235928582,
+                                "size_mb": 85443
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "InquiryBills",
+                                "row_count": 932523858,
+                                "size_mb": 84551
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionBalanceTypes",
+                                "row_count": 1243029123,
+                                "size_mb": 71522
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "InquiryBillDetails",
+                                "row_count": 500737419,
+                                "size_mb": 44560
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "PayedBills",
+                                "row_count": 453384666,
+                                "size_mb": 25365
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReceiptBodyParams_Temp",
+                                "row_count": 193622058,
+                                "size_mb": 16857
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ActionLogs_Temp",
+                                "row_count": 197030862,
+                                "size_mb": 12285
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceRequests_Temp",
+                                "row_count": 134590302,
+                                "size_mb": 12261
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Requests_Temp",
+                                "row_count": 40067433,
+                                "size_mb": 10493
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceResponseParams_Temp",
+                                "row_count": 94049109,
+                                "size_mb": 7785
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Transactions_Temp",
+                                "row_count": 38521224,
+                                "size_mb": 5870
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceRequestParams_Temp",
+                                "row_count": 75508209,
+                                "size_mb": 5439
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "FailedRequestStatusCodes",
+                                "row_count": 57043791,
+                                "size_mb": 5262
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceResponses_Temp",
+                                "row_count": 78473115,
+                                "size_mb": 5181
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderTransactionResponses_Temp",
+                                "row_count": 34765920,
+                                "size_mb": 3215
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTransactionCommissions_Temp",
+                                "row_count": 38322333,
+                                "size_mb": 2646
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "InquiryBills_Temp",
+                                "row_count": 25637157,
+                                "size_mb": 2324
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionBalanceTypes_Temp",
+                                "row_count": 38521224,
+                                "size_mb": 2214
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "InquiryBillDetails_Temp",
+                                "row_count": 9278199,
+                                "size_mb": 820
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "PayedBills_Temp",
+                                "row_count": 12496806,
+                                "size_mb": 697
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "FailedRequestStatusCodes_Temp",
+                                "row_count": 1577709,
+                                "size_mb": 146
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RetryRequests",
+                                "row_count": 24507,
+                                "size_mb": 80
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransferRequests",
+                                "row_count": 7497,
+                                "size_mb": 21
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RetryRequests_Temp",
+                                "row_count": 1134,
+                                "size_mb": 5
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTypeProfileDenominations",
+                                "row_count": 67787,
+                                "size_mb": 3
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTypeProfileCommissions",
+                                "row_count": 48528,
+                                "size_mb": 2
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RefundRequests",
+                                "row_count": 22470,
+                                "size_mb": 2
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderDenominationParameters",
+                                "row_count": 11398,
+                                "size_mb": 1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationReceiptParams",
+                                "row_count": 16250,
+                                "size_mb": 1
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Denominations",
+                                "row_count": 2373,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationServiceCategories",
+                                "row_count": 3723,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationServiceProviders",
+                                "row_count": 2371,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationTaxes",
+                                "row_count": 39,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DepositDeclineReason",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Deposits",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DepositStatus",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DepositTransactions",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DepositTransactions_Temp",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DepositTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Entities",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "__EFMigrationsHistory",
+                                "row_count": 239,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountCommissions",
+                                "row_count": 11562,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountConfigurations",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountDenominations",
+                                "row_count": 12055,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountFees",
+                                "row_count": 9125,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountProfileTypeReportTypes",
+                                "row_count": 186,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountReportTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTransactionCommissionHistories",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Alignments",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Banks",
+                                "row_count": 8,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "BillPaymentModes",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "CardTypes",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ChannelExceptionLogs",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Commissions",
+                                "row_count": 2059,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "CommissionTypes",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ConsumerServiceCategories",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Currencies",
+                                "row_count": 5,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "CurrencyExchanges",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DemonationEntities",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationBalanceTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationCommissions",
+                                "row_count": 2800,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationEntities",
+                                "row_count": 2035,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationFees",
+                                "row_count": 1873,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "DenominationReceiptData",
+                                "row_count": 2307,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderDenominationStatusCodes",
+                                "row_count": 6,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderResponseStatusCodes",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "PaymentModes",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "PendingPaymentCards",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "PendingPaymentCardStatuses",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Profiles",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProfitSummaryReports",
+                                "row_count": 931,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderStatusCodes",
+                                "row_count": 853,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderStatusCodes_L1",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceResponseParamsResults",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ProviderServiceRequestStatus",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "AccountTypeProfileFees",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Fees",
+                                "row_count": 2125,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "FeesTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "FontSize",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Governorates",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "InsertLogs",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Parameters",
+                                "row_count": 322,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ParentGroups",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RefundRequestStatus",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RefundRequestTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReportParameters",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReportTypeParameters",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReportTypes",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RequestHistories",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ReceiptParameterTypes",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionCommissionStatus",
+                                "row_count": 5,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransactionHistories",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RequestStatus",
+                                "row_count": 9,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RequestTypes",
+                                "row_count": 17,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Restaurants",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RetryRequestConfigurations",
+                                "row_count": 28,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RetryRequestConfigurationsSettings",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransferRequests_Temp",
+                                "row_count": 189,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransferSubCategories",
+                                "row_count": 23,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransferCategories",
+                                "row_count": 6,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TransferRequestDetails",
+                                "row_count": 433,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "RetryRequestTypes",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceBalanceTypes",
+                                "row_count": 67,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogActionParameters",
+                                "row_count": 8,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogActionParameterSources",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogActions",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogDenominationParameters",
+                                "row_count": 4338,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogDenominationTriggers",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogExtraDataLevels",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogExtraDataParams",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogParameters",
+                                "row_count": 88,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogParamValueModes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogParamValueTypes",
+                                "row_count": 9,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogResults",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogTriggerContinueStatus",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogTriggerEventTypes",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogTriggers",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCatalogTriggerWhenTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCategories",
+                                "row_count": 913,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceCategoryListTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceEntities",
+                                "row_count": 197,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceGroups",
+                                "row_count": 25,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceProviders",
+                                "row_count": 228,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Services",
+                                "row_count": 288,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "ServiceTypes",
+                                "row_count": 7,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "StatusCodes",
+                                "row_count": 340,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "StatusCodes_L1",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "SubRequests",
+                                "row_count": 63,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "SubRequests_Temp",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "SubRequestStatus",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "SwitchCode_L1Team",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "sysdiagrams",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "SystemConfigurations",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "Taxes",
+                                "row_count": 35,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "TMS",
+                                "table_name": "TaxTypes",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "BalanceHistories",
+                                "row_count": 33690518,
+                                "size_mb": 3570
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "HoldBalances",
+                                "row_count": 17342198,
+                                "size_mb": 1789
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "POSSettlements",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "sysdiagrams",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "TempLogs",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "BalanceLogs",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "BalanceTypes",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "HoldBalanceHistories",
+                                "row_count": 246,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "__EFMigrationsHistory",
+                                "row_count": 57,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "AccountBalanceTypes",
+                                "row_count": 76,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "AccountCommissions",
+                                "row_count": 2949,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "AccountServiceAvailableBalances",
+                                "row_count": 70,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "SourceOfFund",
+                                "table_name": "AccountServiceBalances",
+                                "row_count": 70,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "UserTokens_Backup",
+                                "row_count": 75485,
+                                "size_mb": 196
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "UserTokens",
+                                "row_count": 4667,
+                                "size_mb": 12
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "userTokens_backup_1_5_2024",
+                                "row_count": 273,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "UserTypes",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "__EFMigrationsHistory",
+                                "row_count": 93,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountBalanceTransferPoolMapping",
+                                "row_count": 2003,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountChannelHistories",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountChannels",
+                                "row_count": 59,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountChannelTypes",
+                                "row_count": 45,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountMappingValidation",
+                                "row_count": 104,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountOwnerContacts",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountOwners",
+                                "row_count": 60,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountRelationMappings",
+                                "row_count": 60,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountRequest",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Accounts",
+                                "row_count": 75,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountTransferRequest",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountTypeBalanceTransferConfiguration",
+                                "row_count": 1001,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountTypeProfileBalanceZone",
+                                "row_count": 157,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountTypeProfiles",
+                                "row_count": 79,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AccountTypes",
+                                "row_count": 42,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Activity",
+                                "row_count": 6021,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetRoleClaims",
+                                "row_count": 6,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetRoles",
+                                "row_count": 12,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetUserClaims",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetUserLogins",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetUserRoles",
+                                "row_count": 13,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetUsers",
+                                "row_count": 54,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "AspNetUserTokens",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "BalanceTransferPool",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "BalanceZone",
+                                "row_count": 3,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelCategories",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelIdentifiers",
+                                "row_count": 76,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelOwners",
+                                "row_count": 4,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelPaymentMethods",
+                                "row_count": 5,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Channels",
+                                "row_count": 58,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelSims",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "ChannelTypes",
+                                "row_count": 13,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "DemonationEntities",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Entities",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Genders",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Governorates",
+                                "row_count": 28,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "OTPs",
+                                "row_count": 0,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Permessions",
+                                "row_count": 18,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "PermissionGroups",
+                                "row_count": 10,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Profiles",
+                                "row_count": 6,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Regions",
+                                "row_count": 299,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "RolePermissions",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "Roles",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "sysdiagrams",
+                                "row_count": 1,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "TransferReason",
+                                "row_count": 15,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "TransferTypes",
+                                "row_count": 2,
+                                "size_mb": 0
+                            },
+                            {
+                                "database_name": "IdentityServer",
+                                "table_name": "UserRoles",
+                                "row_count": 5,
+                                "size_mb": 0
+                            }
+                        ]
+                    },
+                    "error": null
+                }
+            },
+            "analysis": {
+                "health_status": "HEALTHY",
+                "health_score": 90,
+                "recommendations": [
+                    "CPU is underutilized (Avg: 0.0%). Consider downsizing vCPUs or consolidating databases.",
+                    "Review 214 unused tables occupying 19209415.00 MB. Archive or drop them if no longer needed."
+                ],
+                "findings": [
+                    {
+                        "category": "CPU",
+                        "severity": "LOW",
+                        "metric": "Average CPU: 0.0%",
+                        "description": "SQL Server CPU usage is low (Avg: 0.0%, Threshold: 15.0%)."
+                    },
+                    {
+                        "category": "Database Tables",
+                        "severity": "LOW",
+                        "metric": "214 Unused Tables",
+                        "description": "Found 214 tables with zero reads since startup, occupying 19209415.00 MB."
+                    }
+                ]
+            }
+        }
+    }
+}
